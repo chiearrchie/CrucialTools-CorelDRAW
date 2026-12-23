@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8"?>
+<CrucialToolsPatch>
+  <ToolbarGuid>f29250ac-a62c-4b56-9a6d-f0307a4533a0</ToolbarGuid>
+  <LayoutAnchorGuid>74e03d83-404c-49f5-824a-fe0fd02ab29a</LayoutAnchorGuid>
+  <CommandBarData><![CDATA[<commandBarData guid="f29250ac-a62c-4b56-9a6d-f0307a4533a0" type="toolbar" nonLocalizableName="Crucial Tools" userCaption="Crucial Tools" userCreated="true"><toolbar type="toolbar" dock="top" itemFace="notSet" imageSize="small"><item guidRef="e59f30a6-e377-4959-b1e6-bcbe4069a686"/><item guidRef="7321ada6-7d9b-4c29-8e22-15850f616f46"/><item guidRef="991f0792-3e62-43e8-90fb-3fdc1272f4f0"/><item guidRef="41f18114-1916-4bd2-938a-e77fae4e112a"/><item guidRef="3fe19957-ae6b-4827-9afc-e22e4b168d17"/><item guidRef="5ef293bd-3cbf-4b3c-83ee-be94d34023cd"/><item guidRef="ba88f467-8eda-4657-8f1a-5a979d99aa06"/><item guidRef="ac1736e0-9fe8-4f77-8104-a578051a2c61"/><item guidRef="51771ba9-7ada-4863-92f0-37148c401066"/><item guidRef="7321ada6-7d9b-4c29-8e22-15850f616f46" excluded="true"/></toolbar></commandBarData>]]></CommandBarData>
+  <LayoutToolbar><![CDATA[<toolbar guidRef="f29250ac-a62c-4b56-9a6d-f0307a4533a0" dock="top" dockHost.size="(297,34)"/>]]></LayoutToolbar>
+  <ItemData><![CDATA[<itemData guid="e59f30a6-e377-4959-b1e6-bcbe4069a686" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.doCheckUpdate" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://49db6f1f-ed52-4fd6-9dde-338d7be1a121"/>
+<itemData guid="7321ada6-7d9b-4c29-8e22-15850f616f46" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.AddCropMarksObject" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://22923f98-7d03-4b35-a615-2b57166f2069"/>
+<itemData guid="991f0792-3e62-43e8-90fb-3fdc1272f4f0" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.ColorReplace" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://1fa4e7bf-09b3-410a-83ed-97d8f6f84cf1"/>
+<itemData guid="41f18114-1916-4bd2-938a-e77fae4e112a" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.ConvertToCurve" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://393dfa87-35b8-4e1c-bb3b-d98174055415"/>
+<itemData guid="3fe19957-ae6b-4827-9afc-e22e4b168d17" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.PolaroidGenerator" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://d02320a7-5764-4b87-8c48-f4d7c3ed26f0"/>
+<itemData guid="5ef293bd-3cbf-4b3c-83ee-be94d34023cd" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.TextReplace" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://3571e22d-1b82-4236-af5e-ec5c4ade5e4b"/>
+<itemData guid="ba88f467-8eda-4657-8f1a-5a979d99aa06" dynamicCommand="GRAFISin_Macro_2018Collections.GRAFISin.UNGROUPObject" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://f6bfb545-402b-4991-a162-d44e18c07add"/>
+<itemData guid="ac1736e0-9fe8-4f77-8104-a578051a2c61" dynamicCommand="CrucialToolsMacros.CrucialTools.AutoPowerClipSelected" dynamicCategory="2cc24a3e-fe24-4708-9a74-9c75406eebcd" icon="guid://2cdb3689-dee6-4f7a-8bea-92a0ed6ebffc" userCaption="Auto Power Clip" userToolTip="Auto Power Clip: pasangkan foto &amp; wadah terpilih (urutan bebas), isi dengan mode cover + tengah"/>
+<itemData guid="51771ba9-7ada-4863-92f0-37148c401066" icon="guid://bf5998b2-6d97-4f54-86f5-72a37d5f5805"/>]]></ItemData>
+  <Icons>
+    <icon>49db6f1f-ed52-4fd6-9dde-338d7be1a121</icon>
+    <icon>22923f98-7d03-4b35-a615-2b57166f2069</icon>
+    <icon>1fa4e7bf-09b3-410a-83ed-97d8f6f84cf1</icon>
+    <icon>393dfa87-35b8-4e1c-bb3b-d98174055415</icon>
+    <icon>d02320a7-5764-4b87-8c48-f4d7c3ed26f0</icon>
+    <icon>3571e22d-1b82-4236-af5e-ec5c4ade5e4b</icon>
+    <icon>f6bfb545-402b-4991-a162-d44e18c07add</icon>
+    <icon>2cdb3689-dee6-4f7a-8bea-92a0ed6ebffc</icon>
+    <icon>bf5998b2-6d97-4f54-86f5-72a37d5f5805</icon>
+  </Icons>
+</CrucialToolsPatch>
