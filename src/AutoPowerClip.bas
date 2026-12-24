@@ -292,6 +292,7 @@ Private Sub FitAndPowerClip(ByVal content As Shape, ByVal container As Shape)
     Dim cw As Double, ch As Double, w As Double, h As Double
     Dim ccx As Double, ccy As Double
     Dim s1 As Double, s2 As Double, sc As Double
+    Dim arContent As Double, arContainer As Double
 
     On Error GoTo ErrH
 
@@ -305,6 +306,16 @@ Private Sub FitAndPowerClip(ByVal content As Shape, ByVal container As Shape)
     If w <= 0 Or h <= 0 Or cw <= 0 Or ch <= 0 Then
         content.AddToPowerClip container, cdrTrue
         Exit Sub
+    End If
+
+    ' Auto-rotate 90 deg when orientation differs (landscape vs portrait)
+    ' so the photo fills the container with less crop.
+    arContent = w / h
+    arContainer = cw / ch
+    If (arContent - 1#) * (arContainer - 1#) < -0.01 Then
+        content.Rotate 90#
+        w = content.SizeWidth
+        h = content.SizeHeight
     End If
 
     s1 = cw / w

@@ -47,7 +47,7 @@ Untuk suite/path lain: `-CorelSuite "CorelDRAW Graphics Suite 2026"`.
 
 - Pilih **foto (bitmap) + wadah (shape) sekaligus** — urutan atas/bawah **tidak harus ditata**, foto juga **tidak harus berimpit/berada di atas wadah**.
 - Klik **Crucial Tools → Auto Power Clip**.
-- Tiap foto dipasangkan 1-1 ke wadah berdasarkan urutan objek, di-*cover* (fill proportionally) + rata tengah, lalu masuk PowerClip. Muncul pesan `Selesai! N gambar telah dimasukkan ke wadah`.
+- Tiap foto dipasangkan 1-1 ke wadah berdasarkan urutan objek, auto-rotate 90° bila orientasi foto/wadah berbeda, lalu di-*cover* (fill proportionally) + rata tengah dan masuk PowerClip. Muncul pesan `Selesai! N gambar telah dimasukkan ke wadah`.
 - Catatan: kalau semua objek terseleksi sejenis (bukan foto + wadah), fallback memakai aturan pusat objek di dalam wadah & wadah di belakang objek.
 
 ## Catatan pengembangan
