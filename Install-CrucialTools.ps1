@@ -89,13 +89,17 @@ if ($FullWorkspace) {
 
     $xml = [System.Text.Encoding]::UTF8.GetString($xmlEntry.Bytes)
 
+    $toolbarPattern = '<commandBarData guid="' + [regex]::Escape($toolbarGuid) + '"[\s\S]*?</commandBarData>'
     if (-not $xml.Contains("commandBarData guid=`"$toolbarGuid`"")) {
         $idx = $xml.LastIndexOf('</commandBars>')
         if ($idx -lt 0) { throw 'Tag </commandBars> tidak ditemukan' }
         $xml = $xml.Insert($idx, $commandBarData)
         Write-Host "Toolbar 'Crucial Tools' ditambahkan."
     } else {
-        Write-Host "Toolbar 'Crucial Tools' sudah ada, itemData diperbarui."
+        $replaced = [regex]::Replace($xml, $toolbarPattern, [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $commandBarData }, 1)
+        if ($replaced -eq $xml) { throw "Gagal memperbarui commandBarData untuk toolbar $toolbarGuid" }
+        $xml = $replaced
+        Write-Host "Toolbar 'Crucial Tools' sudah ada, definisi toolbar diperbarui."
     }
 
     foreach ($g in $itemGuids) {
