@@ -1,7 +1,8 @@
 [CmdletBinding()]
 param(
     [string]$CorelSuite = "CorelDRAW Graphics Suite 2026",
-    [switch]$FullWorkspace
+    [switch]$FullWorkspace,
+    [switch]$Restore2024Shortcuts
 )
 
 $ErrorActionPreference = 'Stop'
@@ -88,6 +89,22 @@ if ($FullWorkspace) {
     if ($null -eq $xmlEntry) { throw 'content/workspace.xml tidak ada di dalam _default.cdws' }
 
     $xml = [System.Text.Encoding]::UTF8.GetString($xmlEntry.Bytes)
+
+    if ($Restore2024Shortcuts) {
+        $shortcutPath = Join-Path $root "patch\shortcutKeyTables.xml"
+        if (-not (Test-Path -LiteralPath $shortcutPath)) { throw "File shortcut tidak ada: $shortcutPath" }
+        $shortcutBlock = [System.IO.File]::ReadAllText($shortcutPath)
+        $null = [xml]$shortcutBlock
+        if ($xml.Contains('<shortcutKeyTables')) {
+            $xml = [regex]::Replace($xml, '(?s)<shortcutKeyTables[\s\S]*?</shortcutKeyTables>', [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $shortcutBlock }, 1)
+            Write-Host "Shortcut 2024 diperbarui."
+        } else {
+            $rootClose = $xml.LastIndexOf('</uiConfig>')
+            if ($rootClose -lt 0) { throw 'Tag </uiConfig> tidak ditemukan' }
+            $xml = $xml.Insert($rootClose, $shortcutBlock + "`r`n")
+            Write-Host "Shortcut 2024 ditambahkan."
+        }
+    }
 
     $toolbarPattern = '<commandBarData guid="' + [regex]::Escape($toolbarGuid) + '"[\s\S]*?</commandBarData>'
     if (-not $xml.Contains("commandBarData guid=`"$toolbarGuid`"")) {

@@ -11,6 +11,7 @@ Paket pemasang toolbar **Crucial Tools** + macro **Auto Power Clip** (dan tombol
 | `bin/GRAFISin_Collections2018.gms` | Macro Grafisin untuk 7 tombol toolbar |
 | `src/AutoPowerClip.bas` | Source VBA Auto Power Clip (bisa dibaca/diedit untuk perubahan kode) |
 | `patch/crucial-tools.xml` | Definisi toolbar, item perintah, dan daftar ikon |
+| `patch/shortcutKeyTables.xml` | Blok shortcut 2024 (untuk `-Restore2024Shortcuts`) |
 | `icons/*.ico` | 9 ikon toolbar |
 | `workspace/_default.cdws` | Workspace referensi (opsional, untuk `-FullWorkspace`) |
 
@@ -37,6 +38,11 @@ Kalau ingin mengganti workspace sepenuhnya dengan workspace referensi:
 
 ```powershell
 powershell -ExecutionPolicy Bypass -File .\Install-CrucialTools.ps1 -FullWorkspace
+```
+
+Kalau setelah reset workspace (F8) ingin mengembalikan shortcut 2024 sekaligus toolbar:
+```powershell
+powershell -ExecutionPolicy Bypass -File .\Install-CrucialTools.ps1 -Restore2024Shortcuts
 ```
 
 Untuk suite/path lain: `-CorelSuite "CorelDRAW Graphics Suite 2026"`.
