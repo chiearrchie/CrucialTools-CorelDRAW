@@ -91,18 +91,18 @@ if ($FullWorkspace) {
     $xml = [System.Text.Encoding]::UTF8.GetString($xmlEntry.Bytes)
 
     if ($Restore2024Shortcuts) {
-        $shortcutPath = Join-Path $root "patch\shortcutKeyTables.xml"
+        $shortcutPath = Join-Path $root "patch\shortcutKeyTables-2026-merged.xml"
         if (-not (Test-Path -LiteralPath $shortcutPath)) { throw "File shortcut tidak ada: $shortcutPath" }
         $shortcutBlock = [System.IO.File]::ReadAllText($shortcutPath)
         $null = [xml]$shortcutBlock
         if ($xml.Contains('<shortcutKeyTables')) {
             $xml = [regex]::Replace($xml, '(?s)<shortcutKeyTables[\s\S]*?</shortcutKeyTables>', [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $shortcutBlock }, 1)
-            Write-Host "Shortcut 2024 diperbarui."
+            Write-Host "Shortcut 2024 + '[' Auto Power Clip diperbarui (tabel default 2026 tetap dipertahankan)."
         } else {
             $rootClose = $xml.LastIndexOf('</uiConfig>')
             if ($rootClose -lt 0) { throw 'Tag </uiConfig> tidak ditemukan' }
             $xml = $xml.Insert($rootClose, $shortcutBlock + "`r`n")
-            Write-Host "Shortcut 2024 ditambahkan."
+            Write-Host "Shortcut 2024 + '[' Auto Power Clip ditambahkan (tabel default 2026 tetap dipertahankan)."
         }
     }
 
