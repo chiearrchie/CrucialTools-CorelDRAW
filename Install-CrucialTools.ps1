@@ -19,9 +19,11 @@ if (-not (Test-Path -LiteralPath $drawDir)) {
     throw "Folder tidak ditemukan: $drawDir (cek -CorelSuite)"
 }
 
-$running = Get-Process -Name CorelDRW -ErrorAction SilentlyContinue
+$suiteVersion = if ($CorelSuite -like '*2026*') { '27' } elseif ($CorelSuite -like '*2024*') { '25' } else { $null }
+$allCorel = Get-Process -Name CorelDRW -ErrorAction SilentlyContinue
+$running = if ($suiteVersion) { @($allCorel | Where-Object { $_.Path -match "\\$suiteVersion\\" }) } else { @($allCorel) }
 if ($running) {
-    throw "CorelDRAW masih berjalan (PID $($running.Id -join ', ')). Tutup CorelDRAW dulu sebelum install; Corel akan menimpa workspace saat keluar."
+    throw "$CorelSuite masih berjalan (PID $($running.Id -join ', ')). Tutup CorelDRAW dulu sebelum install; Corel akan menimpa workspace saat keluar."
 }
 
 $stamp = Get-Date -Format "yyyyMMdd-HHmmss"
@@ -91,18 +93,19 @@ if ($FullWorkspace) {
     $xml = [System.Text.Encoding]::UTF8.GetString($xmlEntry.Bytes)
 
     if ($Restore2024Shortcuts) {
-        $shortcutPath = Join-Path $root "patch\shortcutKeyTables-2026-merged.xml"
+        $shortcutFile = if ($CorelSuite -like '*2026*') { 'patch\shortcutKeyTables-2026-merged.xml' } else { 'patch\shortcutKeyTables.xml' }
+        $shortcutPath = Join-Path $root $shortcutFile
         if (-not (Test-Path -LiteralPath $shortcutPath)) { throw "File shortcut tidak ada: $shortcutPath" }
         $shortcutBlock = [System.IO.File]::ReadAllText($shortcutPath)
         $null = [xml]$shortcutBlock
         if ($xml.Contains('<shortcutKeyTables')) {
             $xml = [regex]::Replace($xml, '(?s)<shortcutKeyTables[\s\S]*?</shortcutKeyTables>', [System.Text.RegularExpressions.MatchEvaluator]{ param($m) $shortcutBlock }, 1)
-            Write-Host "Shortcut 2024 + '[' Auto Power Clip diperbarui (tabel default 2026 tetap dipertahankan)."
+            Write-Host "Shortcut 2024 + '[' Auto Power Clip diperbarui dari $shortcutFile."
         } else {
             $rootClose = $xml.LastIndexOf('</uiConfig>')
             if ($rootClose -lt 0) { throw 'Tag </uiConfig> tidak ditemukan' }
             $xml = $xml.Insert($rootClose, $shortcutBlock + "`r`n")
-            Write-Host "Shortcut 2024 + '[' Auto Power Clip ditambahkan (tabel default 2026 tetap dipertahankan)."
+            Write-Host "Shortcut 2024 + '[' Auto Power Clip ditambahkan dari $shortcutFile."
         }
     }
 
